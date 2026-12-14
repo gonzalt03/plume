@@ -1,0 +1,9 @@
+{
+  "description": { "message": "Traduit une page web avec Plume : la traduction s'affiche sous chaque paragraphe." },
+  "menuTranslate": { "message": "Traduire la page avec Plume" },
+  "translating": { "message": "Traduction…" },
+  "done": { "message": "Page traduite" },
+  "remove": { "message": "Retirer les traductions" },
+  "hostMissing": { "message": "Plume est introuvable : installe Plume et lance-le une fois, puis recharge la page." },
+  "error": { "message": "Erreur" }
+}

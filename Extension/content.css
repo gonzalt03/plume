@@ -1,0 +1,18 @@
+plume-tr {
+  display: block;
+  margin: 0.05em 0 0.2em;
+  line-height: 1.4;
+  font-size: 0.94em;
+  font-style: italic;
+  color: color-mix(in srgb, currentColor 65%, transparent);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+  white-space: normal;
+}
+
+:is(h1, h2, h3, h4, h5, h6) plume-tr {
+  font-size: 0.72em;
+  font-weight: normal;
+}

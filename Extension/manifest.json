@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Plume",
+  "version": "1.0",
+  "description": "__MSG_description__",
+  "default_locale": "fr",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwdm/a8OPb7LFKPRa+s8ypr1vtSyEuqI7oKhPwN42KlYG+76nnB9ZGw621HyT07nePdTvqcqhkv9TI6y0E8+0M/gVVbyR0aRpfx9YvOLv2TxgDyIFeMk6nZf0JNhkOwi/1/Yx5tNE40boL+RSJy+N2AScZe77647lGaTo6TElQLRhpT+gwm+fPmUfA7rR9MxCxS1MRup8fo/3AZrYTQb8I0BI3Y+qklKr1mWVvCo4J6MZ2Z31mZox3cd+FBUIzq0u3TU6STv242rUJsMAHI+N414sIf+zyaWLqAt5+fp1rZH0JrY33AGnWTjBWNF/RiqzcnL9yDIlFngpAkmqJDCMMQIDAQAB",
+  "icons": { "16": "icon16.png", "32": "icon32.png", "128": "icon128.png" },
+  "permissions": ["contextMenus", "nativeMessaging", "scripting", "activeTab"],
+  "background": { "service_worker": "background.js" }
+}

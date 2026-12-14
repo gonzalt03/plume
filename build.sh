@@ -22,6 +22,7 @@ cp Info.plist "$BUNDLE/Contents/Info.plist"
 [ -d Resources/AppIcon.iconset ] || swift tools/make-icon.swift Resources
 iconutil -c icns Resources/AppIcon.iconset -o "$BUNDLE/Contents/Resources/AppIcon.icns"
 cp Resources/MenuBarIcon.png Resources/MenuBarIcon@2x.png "$BUNDLE/Contents/Resources/"
+cp -R Extension "$BUNDLE/Contents/Resources/Extension"
 
 # Signature : identité « Plume » si créée (permission d'accessibilité conservée
 # entre deux compilations), sinon signature ad hoc.

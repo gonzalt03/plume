@@ -29,6 +29,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let trusted = AXIsProcessTrustedWithOptions(options)
         plumeLog("Démarrage \(Updater.shared.currentVersion), accessibilité autorisée : \(trusted)")
         installMonitors()
+        BrowserExtension.install()
 
         HotKey.shared.action = { [weak self] in Task { @MainActor in self?.handleHotkey() } }
         applyHotkey()
@@ -135,6 +136,9 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
             warn.target = self
             menu.addItem(warn)
         }
+        let ext = NSMenuItem(title: L.t("Extension Chrome…", "Chrome Extension…"), action: #selector(showExtension), keyEquivalent: "")
+        ext.target = self
+        menu.addItem(ext)
         let check = NSMenuItem(title: L.t("Rechercher les mises à jour…", "Check for Updates…"), action: #selector(checkUpdates), keyEquivalent: "")
         check.target = self
         menu.addItem(check)
@@ -156,6 +160,8 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func openSettings() { SettingsWindowController.shared.show() }
+
+    @objc private func showExtension() { BrowserExtension.showInstructions() }
 
     @objc private func checkUpdates() { Updater.shared.check(interactive: true) }
 

@@ -18,6 +18,7 @@ Select text in any Mac app: a small bar appears and Claude fixes, rephrases, tra
 - **Global keyboard shortcut** (⌃⌥C by default) to open the bar on the current selection.
 - **Personal instructions** added to every request (spelling variant, typography...).
 - **Excluded apps**, model choice (Haiku, Sonnet, Opus), English or French interface.
+- **Web page translation** (Chrome, Brave, Edge, Arc): right-click > **Translate page with Plume**, the translation appears under each paragraph as you scroll.
 - **Automatic updates** from GitHub releases.
 
 ## Requirements
@@ -47,13 +48,19 @@ brew install --cask plume
 
 Then allow Plume in **System Settings > Privacy & Security > Accessibility** (needed to read the selection and paste the result).
 
+## Translate a web page
+
+A browser extension adds **Translate page with Plume** to the right-click menu. The translation (into the language chosen in Plume's settings) appears under each text block; clicking again, or the **Remove translations** button, restores the page. Translations stay discreet: grey italic text with a dotted underline. Menus, buttons and code blocks are not translated. Requests go through Plume, with the same Claude access.
+
+Setup, once: Plume menu > **Chrome Extension…**, then in `chrome://extensions` turn on **Developer mode**, click **Load unpacked** and choose the folder shown in Finder.
+
 ## Updates
 
 Plume checks GitHub releases at launch and every 24 hours. When a new version is out, it offers **Install and Relaunch**, the menu bar icon gets a **dot**, and the menu shows **Install Plume x.y…**. Manual check: Plume menu > **Check for Updates…**. To get GitHub notifications too: **Watch > Custom > Releases** on this repository.
 
 ## Privacy
 
-Selected text is sent to Claude only when you click an action. Plume collects nothing else and has no server: requests go straight from your Mac to Claude Code or the Anthropic API. Local diagnostic log: `~/Library/Logs/Plume.log`.
+Selected text is sent to Claude only when you click an action; the text of a web page, only when you ask to translate it (and only the parts on or near the screen). Plume collects nothing else and has no server: requests go straight from your Mac to Claude Code or the Anthropic API. Local diagnostic log: `~/Library/Logs/Plume.log`.
 
 ## Contributing
 

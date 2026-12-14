@@ -52,6 +52,8 @@ Met à jour la version, lance le contrôle avant publication, commit, tag, const
 - `Sources/SettingsWindow.swift` : fenêtre de réglages
 - `Sources/Selection.swift` : lecture de la sélection, copier-coller
 - `Sources/HotKey.swift` : raccourci clavier global
+- `Sources/BrowserExtension.swift` : hôte « native messaging » (traduction de pages), déclaration auprès des navigateurs, copie de l'extension
+- `Extension/` : extension Chrome (menu contextuel, insertion des traductions sous chaque bloc). Son identifiant est figé par la clé publique du manifeste (`NativeHost.extensionID`)
 - `Sources/Updater.swift` : déplacement dans Applications, mises à jour depuis GitHub
 - `tools/make-icon.swift`, `tools/make-dmg-background.swift` : génération des visuels
 - `build.sh` : compilation (binaire universel), signature, installation

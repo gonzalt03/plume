@@ -100,7 +100,7 @@ final class ClaudeClient {
         task = nil
     }
 
-    func run(prompt: String, completion: @escaping @MainActor (Result<String, Error>) -> Void) {
+    func run(prompt: String, system: String = Prompts.system, completion: @escaping @MainActor (Result<String, Error>) -> Void) {
         cancel()
         let gen = generation
         let done: @MainActor (Result<String, Error>) -> Void = { [weak self] r in
@@ -110,15 +110,15 @@ final class ClaudeClient {
             completion(r)
         }
         switch Backend.resolve() {
-        case .cli(let path)?: runCLI(path: path, prompt: prompt, done: done)
-        case .api(let key)?: runAPI(key: key, prompt: prompt, done: done)
+        case .cli(let path)?: runCLI(path: path, prompt: prompt, system: system, done: done)
+        case .api(let key)?: runAPI(key: key, prompt: prompt, system: system, done: done)
         case nil: done(.failure(plumeError(Backend.missingMessage)))
         }
     }
 
     // MARK: CLI Claude Code (abonnement, sans clé)
 
-    private func runCLI(path: String, prompt: String, done: @escaping @MainActor (Result<String, Error>) -> Void) {
+    private func runCLI(path: String, prompt: String, system: String, done: @escaping @MainActor (Result<String, Error>) -> Void) {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: path)
         p.arguments = [
@@ -129,7 +129,7 @@ final class ClaudeClient {
             "--strict-mcp-config",
             "--tools", "",
             "--no-session-persistence",
-            "--system-prompt", Prompts.system,
+            "--system-prompt", system,
         ]
         // Dossier neutre : aucun CLAUDE.md de projet chargé.
         p.currentDirectoryURL = URL(fileURLWithPath: NSTemporaryDirectory())
@@ -170,7 +170,7 @@ final class ClaudeClient {
 
     // MARK: API Messages (clé API)
 
-    private func runAPI(key: String, prompt: String, done: @escaping @MainActor (Result<String, Error>) -> Void) {
+    private func runAPI(key: String, prompt: String, system: String, done: @escaping @MainActor (Result<String, Error>) -> Void) {
         let model = Models.current
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         req.httpMethod = "POST"
@@ -182,7 +182,7 @@ final class ClaudeClient {
         var body: [String: Any] = [
             "model": model.apiID,
             "max_tokens": 16000,
-            "system": Prompts.system,
+            "system": system,
             "messages": [["role": "user", "content": prompt]],
             // Tâches d'écriture courtes : effort bas pour répondre vite.
             "output_config": ["effort": "low"],

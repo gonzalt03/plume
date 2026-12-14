@@ -26,6 +26,7 @@ Sélectionne du texte dans n'importe quelle app du Mac : une petite barre appara
 - **Raccourci clavier global** (⌃⌥C par défaut) pour ouvrir la barre sur la sélection courante.
 - **Consignes personnelles** ajoutées à chaque requête (vouvoiement, typographie...).
 - **Apps exclues**, choix du modèle (Haiku, Sonnet, Opus), interface en français ou en anglais.
+- **Traduction de pages web** (Chrome, Brave, Edge, Arc) : clic droit > **Traduire la page avec Plume**, la traduction s'affiche sous chaque paragraphe, au fil du défilement.
 - **Mises à jour automatiques** depuis les releases GitHub.
 
 ## Prérequis
@@ -55,6 +56,12 @@ brew install --cask plume
 
 Dans tous les cas, autoriser ensuite Plume dans **Réglages Système > Confidentialité et sécurité > Accessibilité** (nécessaire pour lire la sélection et coller le résultat).
 
+## Traduire une page web
+
+Une extension de navigateur ajoute **Traduire la page avec Plume** au clic droit. La traduction (vers la langue choisie dans les réglages de Plume) s'affiche sous chaque bloc de texte ; un nouveau clic, ou le bouton **Retirer les traductions**, rétablit la page. Les traductions, en italique grisé et soulignées de pointillés, restent discrètes. Les menus, boutons et blocs de code ne sont pas traduits. Les requêtes passent par Plume, avec le même accès à Claude.
+
+Installation, une seule fois : menu Plume > **Extension Chrome…**, puis dans `chrome://extensions` activer le **Mode développeur**, cliquer sur **Charger l'extension non empaquetée** et choisir le dossier affiché dans le Finder.
+
 ## Mises à jour
 
 Plume vérifie les releases GitHub au lancement puis toutes les 24 h. Quand une nouvelle version existe :
@@ -66,7 +73,7 @@ Vérification manuelle : menu Plume > **Rechercher les mises à jour…**. Pour 
 
 ## Confidentialité
 
-Le texte sélectionné n'est envoyé à Claude que lorsque tu cliques sur une action. Plume ne collecte rien d'autre et n'a aucun serveur : les requêtes partent directement de ton Mac vers Claude Code ou l'API Anthropic. Journal de diagnostic local : `~/Library/Logs/Plume.log`.
+Le texte sélectionné n'est envoyé à Claude que lorsque tu cliques sur une action ; le texte d'une page web, seulement quand tu demandes sa traduction (et uniquement les parties affichées ou proches de l'écran). Plume ne collecte rien d'autre et n'a aucun serveur : les requêtes partent directement de ton Mac vers Claude Code ou l'API Anthropic. Journal de diagnostic local : `~/Library/Logs/Plume.log`.
 
 ## Contribuer
 

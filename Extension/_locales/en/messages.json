@@ -1,0 +1,9 @@
+{
+  "description": { "message": "Translate a web page with Plume: the translation appears under each paragraph." },
+  "menuTranslate": { "message": "Translate page with Plume" },
+  "translating": { "message": "Translating…" },
+  "done": { "message": "Page translated" },
+  "remove": { "message": "Remove translations" },
+  "hostMissing": { "message": "Plume was not found: install Plume and launch it once, then reload the page." },
+  "error": { "message": "Error" }
+}
