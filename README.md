@@ -58,7 +58,7 @@ Dans tous les cas, autoriser ensuite Plume dans **Réglages Système > Confident
 
 ## Traduire une page web
 
-Une extension de navigateur ajoute **Traduire la page avec Plume** au clic droit. La traduction (vers la langue choisie dans les réglages de Plume) s'affiche sous chaque bloc de texte ; un nouveau clic, ou le bouton **Retirer les traductions**, rétablit la page. Les traductions, en italique grisé et soulignées de pointillés, restent discrètes. Les menus, boutons et blocs de code ne sont pas traduits. Les requêtes passent par Plume, avec le même accès à Claude.
+Une extension de navigateur ajoute **Traduire la page avec Plume** au clic droit. La traduction (vers la langue choisie dans les réglages de Plume) s'affiche sous chaque bloc de texte ; un nouveau clic, ou le bouton **Retirer les traductions**, rétablit la page. Les traductions s'affichent en italique grisé, soulignées de pointillés. Les menus, boutons et blocs de code ne sont pas traduits. Les requêtes passent par Plume, avec le même accès à Claude.
 
 Installation, une seule fois : menu Plume > **Extension Chrome…**, puis dans `chrome://extensions` activer le **Mode développeur**, cliquer sur **Charger l'extension non empaquetée** et choisir le dossier affiché dans le Finder.
 

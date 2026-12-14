@@ -50,7 +50,7 @@ Then allow Plume in **System Settings > Privacy & Security > Accessibility** (ne
 
 ## Translate a web page
 
-A browser extension adds **Translate page with Plume** to the right-click menu. The translation (into the language chosen in Plume's settings) appears under each text block; clicking again, or the **Remove translations** button, restores the page. Translations stay discreet: grey italic text with a dotted underline. Menus, buttons and code blocks are not translated. Requests go through Plume, with the same Claude access.
+A browser extension adds **Translate page with Plume** to the right-click menu. The translation (into the language chosen in Plume's settings) appears under each text block; clicking again, or the **Remove translations** button, restores the page. Translations are shown in grey italic text with a dotted underline. Menus, buttons and code blocks are not translated. Requests go through Plume, with the same Claude access.
 
 Setup, once: Plume menu > **Chrome Extension…**, then in `chrome://extensions` turn on **Developer mode**, click **Load unpacked** and choose the folder shown in Finder.
 
