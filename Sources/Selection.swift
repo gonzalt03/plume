@@ -14,6 +14,14 @@ enum Keyboard {
         event.cgEvent?.getIntegerValueField(.eventSourceUserData) == syntheticTag
     }
 
+    /// Nombre de ⌘C et ⌘X faits par l'utilisateur, relevé avant une copie simulée pour ne pas écraser la sienne.
+    static var userCopyCount = 0
+
+    static func isUserCopyOrCut(_ event: NSEvent) -> Bool {
+        guard !isSynthetic(event), event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command else { return false }
+        return ["c", "x"].contains(event.charactersIgnoringModifiers?.lowercased())
+    }
+
     static func pressCommand(_ key: CGKeyCode) {
         let src = CGEventSource(stateID: .combinedSessionState)
         let down = CGEvent(keyboardEventSource: src, virtualKey: key, keyDown: true)
@@ -98,11 +106,12 @@ enum SelectionReader {
         let pb = NSPasteboard.general
         let snapshot = PasteboardSnapshot.save(pb)
         let before = pb.changeCount
+        let userCopyCount = Keyboard.userCopyCount
         Keyboard.pressCommand(Keyboard.keyC)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
             guard pb.changeCount != before else { completion(nil); return }
             let text = pb.string(forType: .string)
-            PasteboardSnapshot.restore(snapshot, pb)
+            if Keyboard.userCopyCount == userCopyCount { PasteboardSnapshot.restore(snapshot, pb) }
             completion(text)
         }
     }
@@ -122,10 +131,12 @@ enum SelectionReader {
         let snapshot = PasteboardSnapshot.save(pb)
         pb.clearContents()
         pb.setString(text, forType: .string)
+        let written = pb.changeCount
         app?.activate()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
             Keyboard.pressCommand(Keyboard.keyV)
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                guard pb.changeCount == written else { return }
                 PasteboardSnapshot.restore(snapshot, pb)
             }
         }

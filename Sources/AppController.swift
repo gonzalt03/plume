@@ -200,6 +200,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let m = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown, .scrollWheel, .rightMouseDown], handler: { [weak self] e in
             // Le ⌘C simulé pour lire la sélection (Google Docs, apps sans accessibilité) ne doit pas fermer la barre.
             if e.type == .keyDown, Keyboard.isSynthetic(e) { return }
+            if e.type == .keyDown, Keyboard.isUserCopyOrCut(e) { Keyboard.userCopyCount += 1 }
             Task { @MainActor in
                 self?.selectionToken = UUID()
                 self?.hideToolbar()
